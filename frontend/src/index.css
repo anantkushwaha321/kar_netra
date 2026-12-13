@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ed-bg: #f2f0ea;
+  --ed-fg: #0b0b0c;
+  --ed-mut: rgba(11, 11, 12, 0.6);
+  --ed-ln: rgba(11, 11, 12, 0.14);
+  --ed-ac: #ff5a36;
+  --ed-surface: #e8e5dd;
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --ed-bg: #0b0b0c;
+  --ed-fg: #f2f0ea;
+  --ed-mut: rgba(242, 240, 234, 0.58);
+  --ed-ln: rgba(242, 240, 234, 0.14);
+  --ed-surface: #141417;
+}
+
+html,
+body {
+  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  background-color: var(--ed-bg);
+  color: var(--ed-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.font-mono-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+::selection {
+  background-color: var(--ed-ac);
+  color: #0b0b0c;
+}
+
+/* Pill action buttons matching editorial template */
+.ed-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-fg);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-fg);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s var(--ed-ease), color 0.25s var(--ed-ease), border-color 0.25s var(--ed-ease);
+  white-space: nowrap;
+}
+
+.ed-pill:hover {
+  background: var(--ed-fg);
+  color: var(--ed-bg);
+}
+
+.ed-pill.accent {
+  background: var(--ed-ac);
+  border-color: var(--ed-ac);
+  color: #0b0b0c;
+}
+
+.ed-pill.accent:hover {
+  background: var(--ed-fg);
+  border-color: var(--ed-fg);
+  color: var(--ed-bg);
+}
+
+.ed-pill.active-tab {
+  background: var(--ed-fg);
+  color: var(--ed-bg);
+}
+
+/* Hairline select matching editorial aesthetic */
+.ed-select {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-ln);
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.ed-select:hover {
+  border-color: var(--ed-fg);
+}
+
+/* Editorial table row hover */
+.ed-table-row {
+  border-bottom: 1px solid var(--ed-ln);
+  transition: background 0.22s var(--ed-ease), color 0.22s var(--ed-ease);
+}
+
+.ed-table-row:hover,
+.ed-table-row[data-selected='true'] {
+  background: var(--ed-fg);
+  color: var(--ed-bg);
+}
+
+.ed-row-mut {
+  color: var(--ed-mut);
+}
+
+.ed-table-row:hover .ed-row-mut,
+.ed-table-row[data-selected='true'] .ed-row-mut {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.ed-table-row:hover .ed-row-btn,
+.ed-table-row[data-selected='true'] .ed-row-btn {
+  border-color: var(--ed-bg);
+  color: var(--ed-bg);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ed-ac);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+}

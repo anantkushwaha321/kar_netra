@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Python / Backend
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/data/*.db
+backend/data/*.sqlite*
+backend/data/uploads/
+
+# Node / Frontend build
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/public/downloads/*.apk
+
+# Capacitor synced build outputs & local Android IDE files
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/local.properties
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+*.apk
+*.aab
+*.ap_
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

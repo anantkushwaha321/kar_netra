@@ -1,0 +1,8 @@
+{
+    "version":  "1.0.2",
+    "release_notes":  "Added native Android Google Sign-In picker and fixed android_app verification.",
+    "force_update":  false,
+    "apk_url":  "/api/public/download-apk",
+    "version_code":  3,
+    "updated_at":  "2026-12-14T01:54:03+05:30"
+}
